@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Rebuild after changing the NEXT_PUBLIC_* repository variables: gh workflow run ci.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,7 +28,7 @@ jobs:
   # Container image for hosts other than Vercel. On Vercel, connect this repo directly instead.
   publish:
     needs: build
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
