@@ -1,0 +1,68 @@
+:root {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #646b73;
+  --border: #e3e0d8;
+  --accent: #2f6f4f;
+  --accent-text: #ffffff;
+  --good: #e6f4ea;
+  --bad: #fdecea;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --surface: #1d2024;
+    --text: #e8e6e1;
+    --muted: #9aa1a8;
+    --border: #2e3238;
+    --accent: #6cc196;
+    --accent-text: #0f1a14;
+    --good: #183324;
+    --bad: #3a1d1b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+a { color: var(--accent); }
+
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+
+.site-header {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 760px; margin: 0 auto; padding: 16px;
+}
+.brand { font-weight: 700; font-size: 1.2rem; text-decoration: none; color: var(--text); }
+
+.hero h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; }
+.button, button {
+  display: inline-block; border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer;
+  background: var(--accent); color: var(--accent-text); font: inherit; text-decoration: none;
+}
+button:disabled { opacity: 0.5; cursor: default; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+input, select, textarea {
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px;
+}
+textarea { width: 100%; margin: 8px 0; }
+
+.questions { list-style: none; padding: 0; display: grid; gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.meta, .muted { color: var(--muted); font-size: 0.9rem; }
+.stem { font-weight: 600; }
+.options { display: grid; gap: 6px; margin: 8px 0 12px; }
+.options label { display: flex; gap: 8px; align-items: baseline; }
+.result { margin-top: 12px; padding: 12px; border-radius: 8px; background: var(--bad); }
+.result.good { background: var(--good); }
+.error { color: #c0392b; }
