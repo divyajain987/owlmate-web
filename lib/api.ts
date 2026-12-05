@@ -1,5 +1,5 @@
 // The browser talks only to owlmate-gateway. It never calls internal services directly.
-const GATEWAY_URL = process.env.NEXT_PUBLIC_GATEWAY_URL ?? 'http://localhost:8080';
+import { publicConfig } from './config';
 
 export interface Question {
   id: string;
@@ -25,7 +25,7 @@ export interface AttemptResult {
 
 async function call<T>(path: string, init: RequestInit & { token?: string } = {}): Promise<T> {
   const { token, ...rest } = init;
-  const response = await fetch(`${GATEWAY_URL}${path}`, {
+  const response = await fetch(`${publicConfig().gatewayUrl}${path}`, {
     ...rest,
     headers: {
       'content-type': 'application/json',

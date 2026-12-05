@@ -4,10 +4,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-# NEXT_PUBLIC_* values are compiled into the browser bundle, so they are build arguments.
-ARG NEXT_PUBLIC_GATEWAY_URL
-ARG NEXT_PUBLIC_SUPABASE_URL
-ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
+# No build-time settings: GATEWAY_URL, SUPABASE_URL and SUPABASE_ANON_KEY are read at runtime.
 RUN npm run build
 
 FROM node:22-alpine

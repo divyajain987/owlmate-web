@@ -5,7 +5,8 @@ The OwlMate web app (Next.js 16, React 19). Part of the OwlMate platform. See
 
 - Talks **only** to `owlmate-gateway` over HTTPS. It never calls internal services directly.
 - Uses Supabase only to sign in (email magic link). The user's access token is sent to the gateway.
-- Holds no secrets: every variable is `NEXT_PUBLIC_*` and is public by design.
+- Holds no secrets. Its three settings (`GATEWAY_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`) are public
+  and read at runtime, so the same image runs in every environment.
 
 ## Pages
 
@@ -24,10 +25,8 @@ npm run dev            # http://localhost:3000
 
 ## Deploy
 
-- **Vercel (recommended):** import this repo and set the three `NEXT_PUBLIC_*` variables. Vercel
-  scales it automatically.
-- **Any container host:** CI builds `ghcr.io/divyajain987/owlmate-web:<sha>` on `main`, using the
-  repository variables `NEXT_PUBLIC_GATEWAY_URL`, `NEXT_PUBLIC_SUPABASE_URL` and
-  `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+CI builds `ghcr.io/divyajain987/owlmate-web:<sha>` on `main`. Run it with the three settings as
+environment variables. On AWS the stack does this for you (see the owlmate repo's `docs/deploy-aws.md`).
 
-Add the web app's origin to the gateway's `CORS_ORIGINS`.
+Add the app's address to the Supabase project's redirect URLs (Authentication → URL Configuration).
+If the gateway is on a different origin, add the app's origin to the gateway's `CORS_ORIGINS`.
